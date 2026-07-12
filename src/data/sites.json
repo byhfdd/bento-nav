@@ -1,0 +1,80 @@
+[
+  {
+    "title": "GitHub",
+    "url": "https://github.com",
+    "desc": "全球最大的代码托管平台，开发者社区",
+    "category": "开发工具"
+  },
+  {
+    "title": "Stack Overflow",
+    "url": "https://stackoverflow.com",
+    "desc": "程序员问答社区，解决技术问题",
+    "category": "开发工具"
+  },
+  {
+    "title": "MDN Web Docs",
+    "url": "https://developer.mozilla.org",
+    "desc": "Mozilla 开发者网络，Web 技术文档",
+    "category": "开发工具"
+  },
+  {
+    "title": "Dribbble",
+    "url": "https://dribbble.com",
+    "desc": "设计师作品展示平台",
+    "category": "设计资源"
+  },
+  {
+    "title": "Behance",
+    "url": "https://www.behance.net",
+    "desc": "Adobe 旗下创意作品展示平台",
+    "category": "设计资源"
+  },
+  {
+    "title": "Unsplash",
+    "url": "https://unsplash.com",
+    "desc": "免费高质量图片素材库",
+    "category": "设计资源"
+  },
+  {
+    "title": "Hacker News",
+    "url": "https://news.ycombinator.com",
+    "desc": "Y Combinator 创办的科技新闻社区",
+    "category": "新闻资讯"
+  },
+  {
+    "title": "TechCrunch",
+    "url": "https://techcrunch.com",
+    "desc": "科技创业新闻报道",
+    "category": "新闻资讯"
+  },
+  {
+    "title": "Product Hunt",
+    "url": "https://www.producthunt.com",
+    "desc": "新产品发现平台",
+    "category": "新闻资讯"
+  },
+  {
+    "title": "YouTube",
+    "url": "https://www.youtube.com",
+    "desc": "全球最大视频分享平台",
+    "category": "娱乐媒体"
+  },
+  {
+    "title": "Spotify",
+    "url": "https://www.spotify.com",
+    "desc": "音乐流媒体服务平台",
+    "category": "娱乐媒体"
+  },
+  {
+    "title": "Notion",
+    "url": "https://www.notion.so",
+    "desc": "一体化协作与笔记工具",
+    "category": "效率工具"
+  },
+  {
+    "title": "Figma",
+    "url": "https://www.figma.com",
+    "desc": "在线协作设计工具",
+    "category": "效率工具"
+  }
+]
