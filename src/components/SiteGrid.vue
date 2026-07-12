@@ -10,11 +10,21 @@ interface Site {
 
 defineProps<{
   sites: Site[]
+  columns: number
+  cardSize: number
 }>()
 </script>
 
 <template>
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+  <div
+    class="grid gap-5"
+    :class="[
+      `grid-cols-${columns}`,
+    ]"
+    :style="{
+      gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`
+    }"
+  >
     <div
       v-for="(site, index) in sites"
       :key="site.url"
@@ -27,6 +37,7 @@ defineProps<{
         :desc="site.desc"
         :category="site.category"
         :index="index"
+        :size="cardSize"
       />
     </div>
   </div>

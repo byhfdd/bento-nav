@@ -1,19 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+/* 夜间模式（默认）- Dark Mode OLED */
+:root,
+[data-theme="dark"] {
+  --bg-primary: #020617;
+  --bg-secondary: #0F172A;
+  --bg-tertiary: #1E293B;
+  --accent-cyan: #22C55E;
+  --accent-blue: #10B981;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --border-glow: rgba(34, 197, 94, 0.2);
+  --border-glow-strong: rgba(34, 197, 94, 0.5);
+}
 
-:root {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #1a1a1a;
-  --bg-tertiary: #252525;
-  --accent-cyan: #00d4ff;
-  --accent-blue: #0066ff;
-  --text-primary: #ffffff;
-  --text-secondary: #a0a0a0;
-  --border-glow: rgba(0, 212, 255, 0.2);
-  --border-glow-strong: rgba(0, 212, 255, 0.5);
+/* 日间模式 */
+[data-theme="light"] {
+  --bg-primary: #F8FAFC;
+  --bg-secondary: #FFFFFF;
+  --bg-tertiary: #F1F5F9;
+  --accent-cyan: #059669;
+  --accent-blue: #10B981;
+  --text-primary: #0F172A;
+  --text-secondary: #64748B;
+  --border-glow: rgba(5, 150, 105, 0.15);
+  --border-glow-strong: rgba(5, 150, 105, 0.4);
 }
 
 * {
@@ -23,11 +38,14 @@
 }
 
 body {
-  font-family: 'Rajdhani', sans-serif;
+  font-family: "Fira Sans", sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
+  transition:
+    background 0.3s,
+    color 0.3s;
 }
 
 #app {
@@ -67,4 +85,9 @@ body {
 
 .animate-fade-in-up {
   animation: fadeInUp 0.5s ease-out forwards;
+}
+
+/* 代码风格文本 */
+.font-mono {
+  font-family: "Fira Code", monospace;
 }

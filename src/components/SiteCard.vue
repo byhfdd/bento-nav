@@ -1,10 +1,11 @@
 <script setup lang="ts">
-defineProps<{
+const props = defineProps<{
   title: string
   url: string
   desc?: string
   category?: string
   index: number
+  size: number
 }>()
 
 function getInitial(name: string): string {
@@ -31,7 +32,10 @@ function getColorFromName(name: string): string {
     target="_blank"
     rel="noopener noreferrer"
     class="group block bg-[var(--bg-secondary)] border border-[var(--border-glow)] rounded-xl p-5 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_25px_var(--border-glow)] hover:border-[var(--accent-cyan)]"
-    :style="{ animationDelay: `${index * 50}ms` }"
+    :style="{
+      animationDelay: `${index * 50}ms`,
+      zoom: size / 100
+    }"
   >
     <div class="flex items-start gap-4">
       <!-- 首字母图标 -->
