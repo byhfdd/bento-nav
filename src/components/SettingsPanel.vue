@@ -41,20 +41,29 @@ function resetToDefault() {
     <Transition name="fade">
       <div
         v-if="visible"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-md"
         @click.self="close"
       >
-        <div class="bg-[var(--bg-secondary)] border border-[var(--border-glow)] rounded-2xl p-6 max-w-md w-full shadow-[0_0_40px_var(--border-glow)]">
-          <div class="flex items-center justify-between mb-6">
-            <h2 class="font-orbitron text-2xl font-bold text-[var(--text-primary)]">
+        <div
+          class="rounded-2xl p-8 max-w-md w-full shadow-[var(--shadow-glow-strong)]"
+          :style="{
+            background: 'var(--bg-secondary)',
+            backdropFilter: 'blur(20px)',
+            WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid var(--border-glow)',
+          }"
+        >
+          <div class="flex items-center justify-between mb-8">
+            <h2 class="text-2xl font-bold text-[var(--text-primary)]">
               设置
             </h2>
             <button
               @click="close"
-              class="text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] transition-colors"
+              class="text-[var(--text-secondary)] hover:text-[var(--accent-cyan)] transition-colors p-2 rounded-lg hover:bg-[var(--bg-tertiary)] cursor-pointer"
+              aria-label="关闭设置"
             >
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
           </div>
@@ -62,17 +71,18 @@ function resetToDefault() {
           <div class="space-y-6">
             <!-- 每行显示数量 -->
             <div>
-              <label class="block font-rajdhani text-[var(--text-primary)] mb-2 font-semibold">
-                每行显示数量: {{ props.modelValue.columns }}
+              <label class="block text-[var(--text-primary)] mb-3 font-medium">
+                每行显示数量: <span class="text-[var(--accent-cyan)] font-bold">{{ props.modelValue.columns }}</span>
               </label>
               <input
                 :value="props.modelValue.columns"
-                @input="updateField('columns', Number(($event.target as HTMLInputElement).value))"
+                @change="updateField('columns', Number(($event.target as HTMLInputElement).value))"
                 type="range"
                 min="2"
                 max="6"
                 step="1"
                 class="w-full accent-[var(--accent-cyan)]"
+                aria-label="每行显示数量"
               />
               <div class="flex justify-between text-xs text-[var(--text-secondary)] mt-1">
                 <span>2</span>
@@ -82,17 +92,18 @@ function resetToDefault() {
 
             <!-- 卡片大小 -->
             <div>
-              <label class="block font-rajdhani text-[var(--text-primary)] mb-2 font-semibold">
-                卡片大小: {{ props.modelValue.cardSize }}%
+              <label class="block text-[var(--text-primary)] mb-3 font-medium">
+                卡片大小: <span class="text-[var(--accent-cyan)] font-bold">{{ props.modelValue.cardSize }}%</span>
               </label>
               <input
                 :value="props.modelValue.cardSize"
-                @input="updateField('cardSize', Number(($event.target as HTMLInputElement).value))"
+                @change="updateField('cardSize', Number(($event.target as HTMLInputElement).value))"
                 type="range"
                 min="70"
                 max="130"
                 step="5"
                 class="w-full accent-[var(--accent-cyan)]"
+                aria-label="卡片大小"
               />
               <div class="flex justify-between text-xs text-[var(--text-secondary)] mt-1">
                 <span>70%</span>
@@ -102,17 +113,18 @@ function resetToDefault() {
 
             <!-- 文字大小 -->
             <div>
-              <label class="block font-rajdhani text-[var(--text-primary)] mb-2 font-semibold">
-                文字大小: {{ props.modelValue.fontSize }}%
+              <label class="block text-[var(--text-primary)] mb-3 font-medium">
+                文字大小: <span class="text-[var(--accent-cyan)] font-bold">{{ props.modelValue.fontSize }}%</span>
               </label>
               <input
                 :value="props.modelValue.fontSize"
-                @input="updateField('fontSize', Number(($event.target as HTMLInputElement).value))"
+                @change="updateField('fontSize', Number(($event.target as HTMLInputElement).value))"
                 type="range"
                 min="80"
                 max="120"
                 step="5"
                 class="w-full accent-[var(--accent-cyan)]"
+                aria-label="文字大小"
               />
               <div class="flex justify-between text-xs text-[var(--text-secondary)] mt-1">
                 <span>80%</span>
@@ -122,17 +134,18 @@ function resetToDefault() {
 
             <!-- 整体缩放 -->
             <div>
-              <label class="block font-rajdhani text-[var(--text-primary)] mb-2 font-semibold">
-                整体缩放: {{ props.modelValue.scale }}%
+              <label class="block text-[var(--text-primary)] mb-3 font-medium">
+                整体缩放: <span class="text-[var(--accent-cyan)] font-bold">{{ props.modelValue.scale }}%</span>
               </label>
               <input
                 :value="props.modelValue.scale"
-                @input="updateField('scale', Number(($event.target as HTMLInputElement).value))"
+                @change="updateField('scale', Number(($event.target as HTMLInputElement).value))"
                 type="range"
                 min="80"
                 max="120"
                 step="5"
                 class="w-full accent-[var(--accent-cyan)]"
+                aria-label="整体缩放"
               />
               <div class="flex justify-between text-xs text-[var(--text-secondary)] mt-1">
                 <span>80%</span>
@@ -142,34 +155,49 @@ function resetToDefault() {
 
             <!-- 主题切换 -->
             <div class="flex items-center justify-between">
-              <label class="font-rajdhani text-[var(--text-primary)] font-semibold">
+              <label class="text-[var(--text-primary)] font-medium">
                 {{ props.modelValue.darkMode ? '夜间模式' : '日间模式' }}
               </label>
               <button
                 @click="updateField('darkMode', !props.modelValue.darkMode)"
-                class="relative w-14 h-7 bg-[var(--bg-tertiary)] rounded-full border border-[var(--border-glow)] transition-colors"
-                :class="{ 'bg-[var(--accent-cyan)]': props.modelValue.darkMode }"
+                class="relative w-14 h-7 rounded-full border transition-colors cursor-pointer"
+                :class="props.modelValue.darkMode ? 'bg-[var(--accent-cyan)]' : 'bg-[var(--bg-tertiary)]'"
+                :style="{ borderColor: 'var(--border-glow)' }"
+                :aria-label="props.modelValue.darkMode ? '切换到日间模式' : '切换到夜间模式'"
               >
                 <span
-                  class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full transition-transform flex items-center justify-center text-sm"
+                  class="absolute top-0.5 left-0.5 w-6 h-6 bg-white rounded-full transition-transform flex items-center justify-center shadow-md"
                   :class="{ 'translate-x-7': props.modelValue.darkMode }"
                 >
-                  {{ props.modelValue.darkMode ? '🌙' : '☀️' }}
+                  <!-- 月亮图标（夜间模式） -->
+                  <svg v-if="props.modelValue.darkMode" class="w-4 h-4 text-[var(--accent-cyan)]" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+                  </svg>
+                  <!-- 太阳图标（日间模式） -->
+                  <svg v-else class="w-4 h-4 text-amber-500" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+                  </svg>
                 </span>
               </button>
             </div>
 
             <!-- 重置按钮 -->
-            <div class="flex gap-3 pt-4 border-t border-[var(--border-glow)]">
+            <div class="flex gap-3 pt-6" :style="{ borderTop: '1px solid var(--border-glow)' }">
               <button
                 @click="resetToDefault"
-                class="flex-1 px-4 py-2 font-rajdhani font-semibold bg-[var(--bg-tertiary)] text-[var(--text-primary)] rounded-lg border border-[var(--border-glow)] hover:border-[var(--accent-cyan)] transition-all"
+                class="flex-1 px-4 py-2.5 font-medium rounded-lg transition-all cursor-pointer"
+                :style="{
+                  background: 'var(--bg-tertiary)',
+                  color: 'var(--text-primary)',
+                  border: '1px solid var(--border-glow)',
+                }"
               >
                 恢复默认
               </button>
               <button
                 @click="close"
-                class="flex-1 px-4 py-2 font-rajdhani font-semibold bg-gradient-to-r from-[var(--accent-cyan)] to-[var(--accent-blue)] text-white rounded-lg hover:shadow-[0_0_20px_var(--accent-cyan)] transition-all"
+                class="flex-1 px-4 py-2.5 font-medium text-white rounded-lg hover:shadow-[var(--shadow-glow)] transition-all cursor-pointer"
+                style="background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));"
               >
                 完成
               </button>

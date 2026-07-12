@@ -34,19 +34,24 @@ function loadSettings(): Settings {
   try {
     const saved = localStorage.getItem('nav-settings')
     if (saved) {
-      return { ...defaultSettings, ...JSON.parse(saved) }
+      const parsed = JSON.parse(saved)
+      // 确保所有必需字段都存在
+      return {
+        columns: parsed.columns ?? defaultSettings.columns,
+        cardSize: parsed.cardSize ?? defaultSettings.cardSize,
+        fontSize: parsed.fontSize ?? defaultSettings.fontSize,
+        scale: parsed.scale ?? defaultSettings.scale,
+        darkMode: parsed.darkMode ?? defaultSettings.darkMode
+      }
     }
-  } catch {
-    return { ...defaultSettings }
+  } catch (e) {
+    console.warn('Failed to load settings:', e)
   }
+  return { ...defaultSettings }
 }
 
 const settings = ref<Settings>(loadSettings())
 const showSettings = ref(false)
-
-watch(settings, (val) => {
-  localStorage.setItem('nav-settings', JSON.stringify(val))
-}, { deep: true })
 
 function applyTheme(dark: boolean) {
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
@@ -56,7 +61,11 @@ onMounted(() => {
   applyTheme(settings.value.darkMode)
 })
 
-watch(() => settings.value.darkMode, applyTheme)
+// 监听设置变化
+watch(settings, (newSettings) => {
+  localStorage.setItem('nav-settings', JSON.stringify(newSettings))
+  applyTheme(newSettings.darkMode)
+}, { deep: true, flush: 'post' })
 
 const selectedCategory = ref<string>('全部')
 const searchQuery = ref<string>('')
@@ -86,16 +95,20 @@ const filteredSites = computed(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-[var(--bg-primary)]">
+  <div class="min-h-screen bg-[var(--bg-primary)] relative overflow-hidden">
+    <!-- Ambient glow background -->
+    <div class="fixed inset-0 pointer-events-none" :style="{ background: 'var(--ambient-glow)' }"></div>
+
     <SettingsPanel
       v-model="settings"
       v-model:visible="showSettings"
     />
     <div
-      class="p-4 md:p-8 transition-all duration-300"
+      class="relative z-10 p-4 md:p-8 transition-all duration-300"
       :style="{
         fontSize: `${settings.fontSize}%`,
-        zoom: settings.scale / 100
+        '--card-scale': settings.cardSize / 100,
+        '--grid-columns': settings.columns
       }"
     >
       <div class="max-w-7xl mx-auto">
