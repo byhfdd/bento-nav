@@ -13,16 +13,20 @@ function getInitial(name: string): string {
 }
 
 function getColorFromName(name: string): string {
-  const gradients = [
-    'from-emerald-400 to-cyan-500',
-    'from-violet-400 to-purple-500',
-    'from-green-400 to-teal-500',
-    'from-orange-400 to-amber-500',
-    'from-indigo-400 to-blue-500',
-    'from-pink-400 to-rose-500',
+  const colors = [
+    '#ff3300', '#ffcc00', '#00ccff', '#ff00ff',
+    '#33ff00', '#ff6600', '#6600ff', '#00ffcc'
   ]
   const hash = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
-  return gradients[hash % gradients.length]
+  return colors[hash % colors.length]
+}
+
+function getHostname(url: string): string {
+  try {
+    return new URL(url).hostname.replace('www.', '')
+  } catch {
+    return url
+  }
 }
 </script>
 
@@ -31,61 +35,68 @@ function getColorFromName(name: string): string {
     :href="url"
     target="_blank"
     rel="noopener noreferrer"
-    class="group relative block rounded-2xl p-5 transition-all duration-300 hover:-translate-y-1 cursor-pointer"
+    class="group relative block hardcard cursor-pointer overflow-hidden"
     :style="{
       animationDelay: `${index * 50}ms`,
-      background: 'var(--bg-secondary)',
-      backdropFilter: 'blur(var(--glass-blur))',
-      WebkitBackdropFilter: 'blur(var(--glass-blur))',
-      border: '1px solid var(--border-glow)',
-      boxShadow: 'var(--shadow-glow)',
     }"
   >
-    <!-- Hover gradient overlay -->
+    <!-- 顶部色条 -->
     <div
-      class="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-[0.06] transition-opacity duration-300 pointer-events-none"
-      :style="{
-        background: 'linear-gradient(135deg, var(--accent-cyan) 0%, var(--accent-blue) 50%, var(--accent-purple) 100%)',
-      }"
+      class="h-1 w-full"
+      :style="{ background: getColorFromName(title) }"
     ></div>
 
-    <!-- Top edge highlight -->
-    <div class="absolute top-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[var(--accent-cyan)]/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-    <div class="relative flex items-start gap-4">
-      <!-- Icon -->
-      <div
-        :class="[
-          'flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br flex items-center justify-center text-white font-bold text-lg shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:shadow-[var(--shadow-glow-strong)]',
-          getColorFromName(title)
-        ]"
-      >
-        {{ getInitial(title) }}
-      </div>
-
-      <!-- Content -->
-      <div class="flex-1 min-w-0">
-        <div class="flex items-center justify-between mb-1.5 gap-2">
-          <h3 class="font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors duration-300 truncate text-base leading-tight">
-            {{ title }}
-          </h3>
-          <span
-            v-if="category"
-            class="flex-shrink-0 px-2.5 py-0.5 text-[11px] font-medium bg-[var(--bg-tertiary)] text-[var(--text-secondary)] rounded-full border border-[var(--border-glow)] whitespace-nowrap transition-all duration-300 group-hover:border-[var(--accent-cyan)]/30 group-hover:text-[var(--accent-cyan)]"
+    <div
+      class="origin-top-left transition-transform duration-200"
+      :style="{
+        transform: `scale(${size / 100})`,
+        width: `${100 / (size / 100)}%`,
+      }"
+    >
+      <div class="p-4 sm:p-5">
+        <div class="flex items-start gap-3 sm:gap-4">
+          <!-- 首字母方块 -->
+          <div
+            class="flex-shrink-0 w-11 h-11 sm:w-14 sm:h-14 flex items-center justify-center text-white font-black text-lg sm:text-2xl"
+            :style="{
+              background: getColorFromName(title),
+              border: '2px solid var(--border)',
+            }"
           >
-            {{ category }}
-          </span>
+            {{ getInitial(title) }}
+          </div>
+
+          <!-- 内容 -->
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-base sm:text-lg text-[var(--text-primary)] uppercase tracking-tight leading-snug truncate group-hover:text-[var(--accent)] transition-colors duration-150" style="font-family: 'Inter', sans-serif;">
+              {{ title }}
+            </h3>
+            <span
+              v-if="category"
+              class="tag mt-1.5 mb-1.5"
+            >
+              {{ category }}
+            </span>
+            <p
+              v-if="desc"
+              class="text-[0.8125em] sm:text-[0.875em] leading-relaxed line-clamp-2 mt-1"
+              :style="{ color: 'var(--text-secondary)', fontFamily: 'Inter, sans-serif' }"
+            >
+              {{ desc }}
+            </p>
+          </div>
         </div>
-        <p
-          v-if="desc"
-          class="text-sm text-[var(--text-secondary)] line-clamp-2 leading-relaxed"
-        >
-          {{ desc }}
-        </p>
+
+        <!-- 底部 -->
+        <div class="mt-3 pt-2.5 flex items-center justify-between" style="border-top: 1px solid var(--border-thin);">
+          <span class="font-mono text-[0.625em] sm:text-[0.6875em] uppercase tracking-wider truncate" :style="{ color: 'var(--text-secondary)' }">
+            {{ getHostname(url) }}
+          </span>
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-all duration-150 flex-shrink-0 ml-2" :style="{ color: 'var(--text-secondary)' }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </div>
       </div>
     </div>
-
-    <!-- Bottom accent line -->
-    <div class="absolute bottom-0 left-6 right-6 h-px bg-gradient-to-r from-transparent via-[var(--accent-cyan)]/0 to-transparent group-hover:via-[var(--accent-cyan)]/40 transition-all duration-500"></div>
   </a>
 </template>

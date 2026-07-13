@@ -5,51 +5,41 @@ defineEmits<{
 </script>
 
 <template>
-  <header class="text-center mb-12 relative">
+  <header class="mb-8 sm:mb-10 relative">
+    <!-- 设置按钮 -->
     <button
       @click="$emit('openSettings')"
-      class="absolute top-0 right-0 p-3 rounded-xl transition-all duration-300 cursor-pointer group"
-      :style="{
-        background: 'var(--bg-secondary)',
-        backdropFilter: 'blur(var(--glass-blur))',
-        WebkitBackdropFilter: 'blur(var(--glass-blur))',
-        border: '1px solid var(--border-glow)',
-      }"
+      class="absolute top-0 right-0 w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center cursor-pointer hardcard"
       title="设置"
       aria-label="打开设置"
     >
-      <svg class="w-5 h-5 text-[var(--text-secondary)] group-hover:text-[var(--accent-cyan)] transition-colors duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      <svg class="w-4 h-4 sm:w-5 sm:h-5 text-[var(--text-primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
       </svg>
     </button>
 
-    <div class="mb-3">
-      <h1 class="text-5xl md:text-6xl font-bold mb-3 bg-gradient-to-r from-[var(--accent-cyan)] via-[var(--accent-blue)] to-[var(--accent-purple)] bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient tracking-tight">
-        NAVIGATOR
-      </h1>
-      <div class="flex items-center justify-center gap-3 text-[var(--text-secondary)]">
-        <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan)] animate-pulse"></span>
-        <p class="text-sm tracking-widest font-medium uppercase">
-          探索 · 连接 · 发现
-        </p>
-        <span class="w-1.5 h-1.5 rounded-full bg-[var(--accent-cyan)] animate-pulse"></span>
-      </div>
+    <!-- 顶部元数据行 -->
+    <div class="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4 font-mono text-[10px] sm:text-xs text-[var(--text-secondary)] uppercase tracking-widest">
+      <span class="tag tag-accent">VOL.01</span>
+      <span>2026</span>
+      <span class="w-6 sm:w-8 h-px bg-[var(--border-thin)]"></span>
+      <span>盒饭导航手册</span>
     </div>
+
+    <!-- 大标题 -->
+    <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-9xl leading-[0.85] mb-3 sm:mb-4">
+      <span class="text-[var(--text-primary)]">NAVI</span><span class="text-[var(--accent)]">GATOR</span>
+    </h1>
+
+    <!-- 副标题行 -->
+    <div class="flex items-center gap-3 sm:gap-4 font-mono text-xs sm:text-sm text-[var(--text-secondary)] uppercase tracking-wider">
+      <span class="w-8 sm:w-12 h-px bg-[var(--accent)]"></span>
+      <span>探索 · 连接 · 发现</span>
+      <span class="w-8 sm:w-12 h-px bg-[var(--border-thin)]"></span>
+    </div>
+
+    <!-- 底部分隔线 -->
+    <div class="mt-6 sm:mt-8 h-[3px] bg-[var(--border)]"></div>
   </header>
 </template>
-
-<style scoped>
-@keyframes gradient {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.animate-gradient {
-  animation: gradient 8s ease infinite;
-}
-</style>
