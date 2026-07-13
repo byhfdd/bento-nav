@@ -24,7 +24,7 @@ defineEmits<{
       <span class="tag tag-accent">VOL.01</span>
       <span>2026</span>
       <span class="w-6 sm:w-8 h-px bg-[var(--border-thin)]"></span>
-      <span>导航手册</span>
+      <span>盒饭导航手册</span>
     </div>
 
     <!-- 大标题 -->
