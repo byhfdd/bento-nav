@@ -50,6 +50,31 @@ body {
   transition: background 0.2s, color 0.2s;
 }
 
+/* 杂志排版网格背景 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    /* 十字标记 */
+    radial-gradient(circle, rgba(128,128,128,0.15) 1px, transparent 1px),
+    /* 小网格 */
+    linear-gradient(rgba(128,128,128,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128,128,128,0.06) 1px, transparent 1px),
+    /* 大网格 */
+    linear-gradient(rgba(128,128,128,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(128,128,128,0.1) 1px, transparent 1px);
+  background-size:
+    80px 80px,
+    20px 20px,
+    20px 20px,
+    80px 80px,
+    80px 80px;
+  background-position: -1px -1px;
+}
+
 h1, h2, h3 {
   font-family: "Anton", sans-serif;
   letter-spacing: 0.02em;

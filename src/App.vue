@@ -104,7 +104,7 @@ const filteredSites = computed(() => {
 
 <template>
   <div
-    class="min-h-screen bg-[var(--bg-primary)]"
+    class="min-h-screen relative z-10"
     :style="{
       fontSize: `${settings.fontSize}%`,
       transform: `scale(${settings.scale / 100})`,
