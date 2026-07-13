@@ -14,15 +14,19 @@ function getInitial(name: string): string {
 
 function getColorFromName(name: string): string {
   const colors = [
-    'from-cyan-500 to-blue-500',
-    'from-purple-500 to-pink-500',
-    'from-green-500 to-teal-500',
-    'from-orange-500 to-red-500',
-    'from-indigo-500 to-purple-500',
-    'from-pink-500 to-rose-500',
+    '#ff3300', '#ffcc00', '#00ccff', '#ff00ff',
+    '#33ff00', '#ff6600', '#6600ff', '#00ffcc'
   ]
   const hash = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0)
   return colors[hash % colors.length]
+}
+
+function getHostname(url: string): string {
+  try {
+    return new URL(url).hostname.replace('www.', '')
+  } catch {
+    return url
+  }
 }
 </script>
 
@@ -31,42 +35,67 @@ function getColorFromName(name: string): string {
     :href="url"
     target="_blank"
     rel="noopener noreferrer"
-    class="group block bg-[var(--bg-secondary)] border border-[var(--border-glow)] rounded-xl p-5 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_0_25px_var(--border-glow)] hover:border-[var(--accent-cyan)]"
+    class="group relative block hardcard cursor-pointer overflow-hidden"
     :style="{
       animationDelay: `${index * 50}ms`,
-      zoom: size / 100
     }"
   >
-    <div class="flex items-start gap-4">
-      <!-- 首字母图标 -->
-      <div
-        :class="[
-          'flex-shrink-0 w-12 h-12 rounded-lg bg-gradient-to-br flex items-center justify-center font-orbitron text-white font-bold text-lg',
-          getColorFromName(title)
-        ]"
-      >
-        {{ getInitial(title) }}
-      </div>
+    <!-- 顶部色条 -->
+    <div
+      class="h-1 w-full"
+      :style="{ background: getColorFromName(title) }"
+    ></div>
 
-      <!-- 内容区 -->
-      <div class="flex-1 min-w-0">
-        <div class="flex items-center justify-between mb-1">
-          <h3 class="font-rajdhani font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-cyan)] transition-colors truncate">
-            {{ title }}
-          </h3>
-          <span
-            v-if="category"
-            class="ml-2 px-2 py-0.5 text-xs bg-[var(--bg-tertiary)] text-[var(--text-secondary)] rounded-full border border-[var(--border-glow)] whitespace-nowrap"
+    <div
+      class="origin-top-left transition-transform duration-200"
+      :style="{
+        transform: `scale(${size / 100})`,
+        width: `${100 / (size / 100)}%`,
+      }"
+    >
+      <div class="p-4 sm:p-5">
+        <div class="flex items-start gap-3 sm:gap-4">
+          <!-- 首字母方块 -->
+          <div
+            class="flex-shrink-0 w-11 h-11 sm:w-14 sm:h-14 flex items-center justify-center text-white font-black text-lg sm:text-2xl"
+            :style="{
+              background: getColorFromName(title),
+              border: '2px solid var(--border)',
+            }"
           >
-            {{ category }}
-          </span>
+            {{ getInitial(title) }}
+          </div>
+
+          <!-- 内容 -->
+          <div class="flex-1 min-w-0">
+            <h3 class="font-bold text-base sm:text-lg text-[var(--text-primary)] uppercase tracking-tight leading-snug truncate group-hover:text-[var(--accent)] transition-colors duration-150" style="font-family: 'Inter', sans-serif;">
+              {{ title }}
+            </h3>
+            <span
+              v-if="category"
+              class="tag mt-1.5 mb-1.5"
+            >
+              {{ category }}
+            </span>
+            <p
+              v-if="desc"
+              class="text-[0.8125em] sm:text-[0.875em] leading-relaxed line-clamp-2 mt-1"
+              :style="{ color: 'var(--text-secondary)', fontFamily: 'Inter, sans-serif' }"
+            >
+              {{ desc }}
+            </p>
+          </div>
         </div>
-        <p
-          v-if="desc"
-          class="font-rajdhani text-sm text-[var(--text-secondary)] line-clamp-2"
-        >
-          {{ desc }}
-        </p>
+
+        <!-- 底部 -->
+        <div class="mt-3 pt-2.5 flex items-center justify-between" style="border-top: 1px solid var(--border-thin);">
+          <span class="font-mono text-[0.625em] sm:text-[0.6875em] uppercase tracking-wider truncate" :style="{ color: 'var(--text-secondary)' }">
+            {{ getHostname(url) }}
+          </span>
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:translate-x-1 transition-all duration-150 flex-shrink-0 ml-2" :style="{ color: 'var(--text-secondary)' }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </div>
       </div>
     </div>
   </a>

@@ -10,21 +10,41 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="mb-6 overflow-x-auto pb-2">
-    <div class="flex gap-3 min-w-max">
+  <div class="mb-5 sm:mb-6 overflow-x-auto pb-2 -mx-3 sm:mx-0 px-3 sm:px-0">
+    <div class="flex gap-0 min-w-max">
       <button
         v-for="cat in categories"
         :key="cat"
         @click="emit('update:selected', cat)"
-        :class="[
-          'px-5 py-2 rounded-full font-rajdhani text-sm font-medium transition-all duration-300 whitespace-nowrap',
-          selected === cat
-            ? 'bg-[var(--accent-cyan)] text-[var(--bg-primary)] shadow-[0_0_15px_var(--border-glow-strong)]'
-            : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border border-[var(--border-glow)] hover:border-[var(--accent-cyan)] hover:text-[var(--text-primary)]'
-        ]"
+        class="px-3 sm:px-5 py-1.5 sm:py-2 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer relative"
+        :class="selected === cat
+          ? 'bg-[var(--accent)] text-white'
+          : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'"
+        :style="{
+          border: '2px solid var(--border)',
+          marginRight: '-2px',
+        }"
       >
-        {{ cat }}
+        <span class="relative z-10">{{ cat }}</span>
+        <!-- 选中态底部动效条 -->
+        <span
+          v-if="selected === cat"
+          class="absolute bottom-0 left-0 right-0 h-[2px] bg-white animate-[slideUp_0.2s_ease-out]"
+        ></span>
       </button>
     </div>
   </div>
 </template>
+
+<style scoped>
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+</style>
