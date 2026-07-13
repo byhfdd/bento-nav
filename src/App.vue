@@ -5,6 +5,7 @@ import CategoryFilter from './components/CategoryFilter.vue'
 import SearchBox from './components/SearchBox.vue'
 import SiteGrid from './components/SiteGrid.vue'
 import SettingsPanel from './components/SettingsPanel.vue'
+import TerminalLog from './components/TerminalLog.vue'
 import sitesData from './data/sites.json'
 
 interface Site {
@@ -135,6 +136,11 @@ const filteredSites = computed(() => {
           :columns="settings.columns"
           :card-size="settings.cardSize"
         />
+        
+        <!-- 底部组件区域 -->
+        <div class="mt-12">
+          <TerminalLog />
+        </div>
       </div>
     </div>
   </div>
